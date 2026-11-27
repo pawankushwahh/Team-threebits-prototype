@@ -1,14 +1,16 @@
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { X, Languages, Sparkles, Building2, Link2, Lightbulb, Send, Shuffle, CheckCircle2, History, MapPin, Merge, UserCheck, Image as ImageIcon, MessageSquareReply } from 'lucide-react'
 import { useStore } from '../../state/store.jsx'
 import { DEPARTMENTS, DEPT_KEYS } from '../../data/departments.js'
 import { formatLocation } from '../../engine/triageEngine.js'
 import { PriorityBadge, StatusBadge, DeptChip, ConfidenceBar, ProbBar, timeAgo, formatClock } from '../../components/ui.jsx'
+import { Badge, Button, Select } from '../../components/kit.jsx'
 
 function Section({ icon: Icon, title, children, right }) {
   return (
-    <section className="border-b border-slate-100 px-5 py-4">
-      <div className="mb-2 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+    <section className="border-b px-6 py-4">
+      <div className="mb-2.5 flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
         <Icon className="h-3.5 w-3.5" /> {title}
         {right && <span className="ml-auto normal-case tracking-normal">{right}</span>}
       </div>
@@ -50,29 +52,29 @@ export default function TicketDrawer({ ticket: t, onClose }) {
     toast(cluster ? `${cluster.id} resolved — all ${cluster.ticketIds.length} linked citizen reports closed` : `${t.id} marked resolved`, 'green')
   }
 
-  return (
-    <div className="fixed inset-0 z-40 flex justify-end">
-      <div className="absolute inset-0 bg-slate-900/40 backdrop-blur-[1px]" onClick={onClose} />
-      <aside className="relative flex h-full w-full max-w-[560px] flex-col bg-white shadow-2xl animate-slidein">
-        <header className="border-b border-slate-200 bg-navy px-5 py-4 text-white">
+  return createPortal(
+    <div className="themed fixed inset-0 z-40 flex justify-end" role="dialog" aria-modal="true" aria-label={`Officer brief for ${t.id}`}>
+      <div className="absolute inset-0 bg-black/50" onClick={onClose} />
+      <aside className="relative flex h-full w-full max-w-[560px] flex-col border-l bg-background shadow-xl animate-slidein">
+        <header className="border-b px-6 py-5">
           <div className="flex items-start gap-3">
-            <div className="min-w-0 flex-1">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-saffron-400">Explainable Officer Brief</div>
-              <div className="mt-0.5 flex flex-wrap items-center gap-2">
-                <span className="font-mono text-lg font-bold">{t.id}</span>
+            <div className="min-w-0 flex-1 space-y-1.5">
+              <div className="text-xs font-medium text-muted-foreground">Explainable Officer Brief</div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-mono text-lg font-semibold tracking-tight">{t.id}</span>
                 <PriorityBadge p={t.priority} />
                 <StatusBadge status={t.status} />
-                {t.clusterId && <span className="rounded bg-fuchsia-600 px-1.5 py-0.5 text-[10px] font-bold">{t.clusterId}</span>}
+                {t.clusterId && <Badge variant="fuchsia">{t.clusterId}</Badge>}
               </div>
-              <div className="mt-1 text-xs text-slate-400">{t.citizen.name} · {t.citizen.phone} · via {t.channel} · {timeAgo(t.createdAt)} ({formatClock(t.createdAt)})</div>
+              <div className="text-sm text-muted-foreground">{t.citizen.name} · <span className="font-mono">{t.citizen.phone}</span> · via {t.channel} · {timeAgo(t.createdAt)} ({formatClock(t.createdAt)})</div>
             </div>
-            <button onClick={onClose} className="rounded-lg p-1.5 text-slate-300 hover:bg-white/10"><X className="h-5 w-5" /></button>
+            <Button variant="ghost" size="icon" onClick={onClose} aria-label="Close"><X /></Button>
           </div>
         </header>
 
         <div className="flex-1 overflow-y-auto scroll-thin">
           <Section icon={Languages} title={`Original citizen message · ${t.language}`}>
-            <blockquote className="rounded-lg border-l-4 border-saffron-500 bg-saffron-50/60 px-3 py-2 text-[14px] leading-relaxed text-slate-800">{t.originalText}</blockquote>
+            <blockquote className="rounded-lg border-l-4 border-brand bg-brand/5 px-3 py-2 text-[14px] leading-relaxed text-slate-800">{t.originalText}</blockquote>
             {t.clarification && (
               <div className="mt-2 space-y-1 rounded-lg bg-slate-50 px-3 py-2 text-xs ring-1 ring-slate-200">
                 <div className="flex gap-1.5 text-amber-800"><MessageSquareReply className="h-3.5 w-3.5 shrink-0" /><span><b>AI follow-up:</b> {t.clarification.question}</span></div>
@@ -90,7 +92,7 @@ export default function TicketDrawer({ ticket: t, onClose }) {
           <Section icon={Building2} title="Assigned department(s)" right={t.humanVerified && <span className="flex items-center gap-1 text-emerald-700 font-semibold"><UserCheck className="h-3.5 w-3.5" /> Human verified</span>}>
             <div className="flex flex-wrap items-center gap-2">
               <DeptChip dept={t.department} full />
-              <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-slate-600">{t.role === 'Primary' ? 'Primary owner' : 'Linked sub-ticket'}</span>
+              <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-medium text-slate-600">{t.role === 'Primary' ? 'Primary owner' : 'Linked sub-ticket'}</span>
             </div>
             <p className="mt-1 text-xs text-slate-500">{d.domain}</p>
             <div className="mt-3"><div className="mb-1 text-xs font-semibold text-slate-600">Routing confidence</div><ConfidenceBar value={t.confidence} /></div>
@@ -115,7 +117,7 @@ export default function TicketDrawer({ ticket: t, onClose }) {
             )}
             {cluster && (
               <button onClick={() => { onClose(); dispatch({ type: 'SET_VIEW', view: 'clusters', tab: 'clusters', ticketId: null }) }}
-                className="mt-3 flex w-full items-center gap-2 rounded-lg bg-fuchsia-50 px-3 py-2 text-left text-xs text-fuchsia-900 ring-1 ring-fuchsia-200 hover:bg-fuchsia-100">
+                className="mt-3 flex w-full items-center gap-2 rounded-lg bg-sky-50 px-3 py-2 text-left text-xs text-sky-900 ring-1 ring-sky-200 hover:bg-sky-100">
                 <Merge className="h-4 w-4" /> Part of Parent Incident <b>{cluster.id}</b> — {cluster.ticketIds.length} linked citizen reports
               </button>
             )}
@@ -125,7 +127,7 @@ export default function TicketDrawer({ ticket: t, onClose }) {
             <ul className="space-y-1.5">
               {t.reasoning.map((r, i) => (
                 <li key={i} className="flex gap-2 text-[13px] leading-snug text-slate-700">
-                  <span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${/gate|HITL|override|confirmed/i.test(r) ? 'bg-amber-500' : /P0|hazard|escalat/i.test(r) ? 'bg-red-500' : /merged|Duplicate|cluster/i.test(r) ? 'bg-fuchsia-500' : 'bg-indigo-500'}`} />
+                  <span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${/gate|HITL|override|confirmed/i.test(r) ? 'bg-amber-500' : /P0|hazard|escalat/i.test(r) ? 'bg-red-500' : /merged|Duplicate|cluster/i.test(r) ? 'bg-sky-500' : 'bg-blue-500'}`} />
                   <span>{r}</span>
                 </li>
               ))}
@@ -140,39 +142,31 @@ export default function TicketDrawer({ ticket: t, onClose }) {
           <Section icon={History} title="Audit trail">
             <ol className="space-y-1.5">
               {[...t.history].reverse().map((h, i) => (
-                <li key={i} className="flex gap-2 text-xs"><span className="w-12 shrink-0 tabular-nums text-slate-400">{formatClock(h.at)}</span><span className="text-slate-700">{h.text}</span></li>
+                <li key={i} className="flex gap-3 text-xs"><span className="w-16 shrink-0 whitespace-nowrap tabular-nums text-slate-400">{formatClock(h.at)}</span><span className="text-slate-700">{h.text}</span></li>
               ))}
             </ol>
           </Section>
         </div>
 
-        <footer className="border-t border-slate-200 bg-slate-50 px-5 py-3">
+        <footer className="border-t bg-muted/30 px-6 py-4">
           {reassign ? (
             <div className="flex flex-wrap items-center gap-2">
-              <select value={target} onChange={(e) => setTarget(e.target.value)} className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                {DEPT_KEYS.map((k) => <option key={k} value={k}>{DEPARTMENTS[k].name}</option>)}
-              </select>
-              <button onClick={doReassign} className="rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-700">Confirm</button>
-              <button onClick={() => setReassign(false)} className="rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-200">Cancel</button>
+              <Select label="Reassign to department" value={target} onChange={setTarget} className="min-w-0 flex-1" options={DEPT_KEYS.map((k) => ({ key: k, label: DEPARTMENTS[k].name }))} />
+              <Button size="sm" onClick={doReassign}>Confirm</Button>
+              <Button size="sm" variant="ghost" onClick={() => setReassign(false)}>Cancel</Button>
             </div>
           ) : (
-            <div className="grid grid-cols-3 gap-2">
-              <button disabled={closed || t.status === 'Dispatched'} onClick={approve}
-                className="flex items-center justify-center gap-1.5 rounded-lg bg-teal-600 px-3 py-2 text-sm font-semibold text-white hover:bg-teal-700 disabled:cursor-not-allowed disabled:opacity-40">
-                <Send className="h-4 w-4" /> {t.status === 'Dispatched' ? 'Dispatched' : 'Approve & Dispatch'}
-              </button>
-              <button disabled={closed} onClick={() => setReassign(true)}
-                className="flex items-center justify-center gap-1.5 rounded-lg bg-white px-3 py-2 text-sm font-semibold text-slate-700 ring-1 ring-slate-300 hover:bg-slate-100 disabled:opacity-40">
-                <Shuffle className="h-4 w-4" /> Reassign
-              </button>
-              <button disabled={closed} onClick={resolve}
-                className="flex items-center justify-center gap-1.5 rounded-lg bg-green-600 px-3 py-2 text-sm font-semibold text-white hover:bg-green-700 disabled:opacity-40">
-                <CheckCircle2 className="h-4 w-4" /> {closed ? 'Resolved' : 'Mark Resolved'}
-              </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <Button disabled={closed || t.status === 'Dispatched'} onClick={approve} className="flex-1">
+                <Send /> {t.status === 'Dispatched' ? 'Dispatched' : 'Approve & dispatch'}
+              </Button>
+              <Button variant="outline" disabled={closed} onClick={() => setReassign(true)}><Shuffle /> Reassign</Button>
+              <Button variant="outline" disabled={closed} onClick={resolve}><CheckCircle2 className="text-emerald-600 dark:text-emerald-400" /> {closed ? 'Resolved' : 'Mark resolved'}</Button>
             </div>
           )}
         </footer>
       </aside>
-    </div>
+    </div>,
+    document.body,
   )
 }

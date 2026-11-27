@@ -9,10 +9,10 @@ import { PriorityBadge, formatClock } from '../../components/ui.jsx'
 const SpeechRecognitionImpl = typeof window !== 'undefined' ? window.SpeechRecognition || window.webkitSpeechRecognition : null
 
 const CHIP_TONES = {
-  indigo: 'border-indigo-200 bg-indigo-50 text-indigo-800 hover:bg-indigo-100',
-  fuchsia: 'border-fuchsia-200 bg-fuchsia-50 text-fuchsia-800 hover:bg-fuchsia-100',
-  sky: 'border-sky-200 bg-sky-50 text-sky-800 hover:bg-sky-100',
-  amber: 'border-amber-200 bg-amber-50 text-amber-900 hover:bg-amber-100',
+  indigo: 'border-slate-200 bg-white text-slate-800 hover:border-blue-300 hover:bg-blue-50/40',
+  fuchsia: 'border-slate-200 bg-white text-slate-800 hover:border-blue-300 hover:bg-blue-50/40',
+  sky: 'border-slate-200 bg-white text-slate-800 hover:border-blue-300 hover:bg-blue-50/40',
+  amber: 'border-slate-200 bg-white text-slate-800 hover:border-blue-300 hover:bg-blue-50/40',
 }
 
 function pickVisionTag(file) {
@@ -126,7 +126,7 @@ export default function PhoneIntake({ messages, phase, onSubmit, onScenario }) {
           </div>
           {/* app header */}
           <div className="flex items-center gap-2.5 border-b border-slate-200 bg-white px-4 py-2.5">
-            <div className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-saffron-500 to-saffron-600 text-white font-bold text-sm">स</div>
+            <div className="grid h-9 w-9 place-items-center rounded-full bg-brand text-white font-bold text-sm">स</div>
             <div className="leading-tight">
               <div className="text-sm font-bold text-slate-900">Jan Shikayat Sahayak</div>
               <div className="text-[11px] text-emerald-600 font-medium flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> हिंदी · Hinglish · English</div>
@@ -138,12 +138,12 @@ export default function PhoneIntake({ messages, phase, onSubmit, onScenario }) {
           <div ref={scrollRef} className="flex-1 space-y-2.5 overflow-y-auto px-3 py-3 scroll-thin">
             {messages.map((m) => (
               <div key={m.id} className={`flex animate-fadeup ${m.from === 'citizen' ? 'justify-end' : 'justify-start'}`}>
-                <div className={`max-w-[85%] rounded-2xl px-3 py-2 text-[13px] leading-snug shadow-sm ${m.from === 'citizen' ? 'rounded-br-md bg-navy text-white' : m.tone === 'clarify' ? 'rounded-bl-md bg-amber-50 text-amber-950 ring-1 ring-amber-200' : 'rounded-bl-md bg-white text-slate-800 ring-1 ring-slate-200'}`}>
+                <div className={`max-w-[85%] rounded-2xl px-3 py-2 text-[13px] leading-snug shadow-sm ${m.from === 'citizen' ? 'rounded-br-md bg-blue-600 text-white' : m.tone === 'clarify' ? 'rounded-bl-md bg-amber-50 text-amber-950 ring-1 ring-amber-200' : 'rounded-bl-md bg-white text-slate-800 ring-1 ring-slate-200'}`}>
                   {m.image && <img src={m.image} alt="Uploaded evidence" className="mb-1.5 max-h-36 w-full rounded-lg object-cover" />}
-                  {m.tone === 'clarify' && <div className="mb-0.5 flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide text-amber-700"><Sparkles className="h-3 w-3" /> 1 follow-up needed</div>}
+                  {m.tone === 'clarify' && <div className="mb-0.5 flex items-center gap-1 text-[11px] font-semibold text-amber-700"><Sparkles className="h-3 w-3" /> 1 follow-up needed</div>}
                   <div className="whitespace-pre-line">{m.text}</div>
                   {m.card && <TicketCardMini card={m.card} />}
-                  <div className={`mt-1 text-right text-[10px] ${m.from === 'citizen' ? 'text-slate-400' : 'text-slate-400'}`}>{formatClock(m.at)}{m.channel && m.from === 'citizen' ? ` · ${m.channel}` : ''}</div>
+                  <div className={`mt-1 text-right text-[10px] ${m.from === 'citizen' ? 'text-blue-100' : 'text-slate-400'}`}>{formatClock(m.at)}{m.channel && m.from === 'citizen' ? ` · ${m.channel}` : ''}</div>
                 </div>
               </div>
             ))}
@@ -158,9 +158,9 @@ export default function PhoneIntake({ messages, phase, onSubmit, onScenario }) {
 
           {/* quick replies for clarification */}
           {quickReplies.length > 0 && (
-            <div className="flex gap-1.5 overflow-x-auto px-3 pb-1.5 scroll-thin">
+            <div className="flex flex-col items-end gap-1.5 px-3 pb-2">
               {quickReplies.map((q) => (
-                <button key={q} onClick={() => send(q)} className="shrink-0 rounded-full border border-amber-300 bg-white px-2.5 py-1 text-[11px] font-medium text-amber-900 hover:bg-amber-50">
+                <button key={q} onClick={() => send(q)} className="max-w-[85%] rounded-2xl border border-blue-300 bg-white px-3 py-1.5 text-left text-[12px] font-medium text-blue-800 hover:bg-blue-50">
                   {q}
                 </button>
               ))}
@@ -169,13 +169,13 @@ export default function PhoneIntake({ messages, phase, onSubmit, onScenario }) {
 
           {/* scenario chips */}
           <div className="border-t border-slate-200 bg-white px-3 pt-2">
-            <div className="mb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">One-click demo scenarios</div>
+            <div className="mb-1 text-[11px] font-medium text-slate-500">Try a demo case</div>
             <div className="grid grid-cols-2 gap-1.5">
               {SCENARIOS.map((s, i) => (
                 <button key={s.id} disabled={busy} onClick={() => onScenario(s)} title={s.text}
                   className={`rounded-lg border px-2 py-1.5 text-left transition disabled:opacity-50 ${CHIP_TONES[s.tone]}`}>
                   <div className="text-[11.5px] font-bold leading-tight">{i + 1}. {s.label}</div>
-                  <div className="text-[10px] opacity-75">{s.tag}</div>
+                  <div className={`text-[10px] font-medium ${{ indigo: 'text-blue-600', fuchsia: 'text-red-600', sky: 'text-emerald-600', amber: 'text-yellow-700' }[s.tone]}`}>{s.tag}</div>
                 </button>
               ))}
             </div>
@@ -197,7 +197,7 @@ export default function PhoneIntake({ messages, phase, onSubmit, onScenario }) {
 
           {/* composer */}
           <div className="bg-white px-3 pb-4 pt-2">
-            <div className="flex items-end gap-1.5 rounded-2xl border border-slate-300 bg-slate-50 p-1.5 focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/20">
+            <div className="flex items-end gap-1.5 rounded-2xl border border-slate-300 bg-slate-50 p-1.5 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/20">
               <textarea
                 rows={2}
                 value={input}
@@ -215,7 +215,7 @@ export default function PhoneIntake({ messages, phase, onSubmit, onScenario }) {
                     className={`rounded-full p-2 disabled:opacity-40 ${listening ? 'bg-red-500 text-white animate-pulse' : 'text-slate-500 hover:bg-slate-200'}`}>
                     {SpeechRecognitionImpl ? <Mic className="h-4 w-4" /> : <MicOff className="h-4 w-4" />}
                   </button>
-                  <button onClick={() => send()} disabled={busy || (!input.trim() && !image?.tag)} className="rounded-full bg-navy p-2 text-white hover:bg-slate-800 disabled:opacity-40">
+                  <button onClick={() => send()} disabled={busy || (!input.trim() && !image?.tag)} className="rounded-full bg-blue-600 p-2 text-white hover:bg-blue-700 disabled:opacity-40">
                     <SendHorizontal className="h-4 w-4" />
                   </button>
                 </div>

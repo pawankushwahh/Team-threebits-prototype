@@ -5,6 +5,7 @@ import { useStore } from '../state/store.jsx'
 import { runTriagePipeline } from '../engine/triageEngine.js'
 import { DEPARTMENTS } from '../data/departments.js'
 import { SCENARIOS } from '../data/scenarios.js'
+import { PageHeader, Badge } from '../components/kit.jsx'
 
 let msgSeq = 1
 const msg = (m) => ({ id: msgSeq++, at: new Date().toISOString(), ...m })
@@ -134,16 +135,17 @@ export default function CitizenPortal() {
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[400px_minmax(0,1fr)] xl:gap-8">
-      <div>
-        <div className="mb-3">
-          <h1 className="text-lg font-bold text-slate-900">Citizen Intake Portal</h1>
-          <p className="text-xs text-slate-500">Mobile-first · WhatsApp / web / IVR-ready channels</p>
-        </div>
+    <div className="space-y-6">
+      <PageHeader
+        title="Citizen Intake"
+        description="What a citizen sees on WhatsApp, web or IVR — and, alongside it, every decision the AI makes"
+        actions={<Badge variant="secondary">हिंदी · Hinglish · English · Voice · Photo</Badge>}
+      />
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[400px_minmax(0,1fr)] xl:gap-8">
         <PhoneIntake messages={messages} phase={phase} onSubmit={(p) => process(p)} onScenario={onScenario} />
-      </div>
-      <div className="min-w-0 lg:pt-[52px]">
-        <PipelineInspector trace={trace} onOpen={onOpen} />
+        <div className="min-w-0">
+          <PipelineInspector trace={trace} onOpen={onOpen} />
+        </div>
       </div>
     </div>
   )

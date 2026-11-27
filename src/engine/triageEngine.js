@@ -134,8 +134,12 @@ const shiftTo = (dist, to, amount) => {
   out[to] = (out[to] || 0) + amount
   return out
 }
-export const topCandidates = (dist, n = 2) =>
-  Object.entries(dist).sort((a, b) => b[1] - a[1]).slice(0, n).map(([dept, p]) => ({ dept, p: Math.round(p * 100) }))
+export const topCandidates = (dist, n = 2) => {
+  const top = Object.entries(dist).sort((a, b) => b[1] - a[1]).slice(0, n).map(([dept, p]) => ({ dept, p: Math.round(p * 100) }))
+  const over = top.reduce((s, c) => s + c.p, 0) - 100
+  if (over > 0) top[top.length - 1].p -= over // rounding can push 71.6 + 28.6 to 101
+  return top
+}
 
 function detectIntents(text) {
   const clauses = splitClauses(text)

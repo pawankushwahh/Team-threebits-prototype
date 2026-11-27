@@ -7,7 +7,14 @@
     <meta name="description" content="SamadhanAI — AI-native grievance intake, triage and routing middleware for Uttar Pradesh." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      try {
+        var t = localStorage.getItem('samadhanai.theme')
+        if (t !== 'light') document.documentElement.classList.add('dark')
+        document.documentElement.style.colorScheme = t === 'light' ? 'light' : 'dark'
+      } catch (e) { document.documentElement.classList.add('dark') }
+    </script>
     <title>SamadhanAI · UP Grievance Triage</title>
   </head>
   <body>

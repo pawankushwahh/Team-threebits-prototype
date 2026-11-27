@@ -29,6 +29,7 @@ function freshState(settings) {
     settings,
     view: 'landing',
     pendingScenario: null,
+    sessionStart: Date.now(),
     clustersTab: 'clusters',
     selectedTicketId: null,
     pipeline: { active: false, stage: -1, outcome: null },

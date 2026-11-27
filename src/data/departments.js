@@ -101,8 +101,8 @@ export const PRIORITY_META = {
 export const STATUSES = ['Routed', 'Clustered', 'HITL Pending', 'Dispatched', 'Resolved']
 
 export const STATUS_META = {
-  Routed: 'bg-indigo-50 text-indigo-700 ring-indigo-200',
-  Clustered: 'bg-fuchsia-50 text-fuchsia-700 ring-fuchsia-200',
+  Routed: 'bg-blue-50 text-blue-700 ring-blue-200',
+  Clustered: 'bg-sky-50 text-sky-700 ring-sky-200',
   'HITL Pending': 'bg-amber-50 text-amber-800 ring-amber-300',
   Dispatched: 'bg-teal-50 text-teal-700 ring-teal-200',
   Resolved: 'bg-green-50 text-green-700 ring-green-200',

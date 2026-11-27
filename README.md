@@ -82,7 +82,7 @@ Citizen text / voice / photo
     │   ├── departments.js          # UP departments, priorities, statuses
     │   ├── gazetteer.js            # Lucknow localities, sub-areas, wards, districts
     │   └── scenarios.js            # 4 one-click demo scenarios
-    ├── components/                 # TopNav, PipelineIndicator, SettingsModal, Toasts, ui primitives
+    ├── components/                 # AppShell (sidebar layout), LandingNav, kit (shadcn-style UI + SVG charts), SettingsModal, Toasts
     └── views/
         ├── CitizenPortal.jsx       # + citizen/PhoneIntake.jsx, citizen/PipelineInspector.jsx
         ├── OfficerDashboard.jsx    # + officer/TicketDrawer.jsx

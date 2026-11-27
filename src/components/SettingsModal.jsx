@@ -22,7 +22,7 @@ export default function SettingsModal({ onClose }) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-slate-900/60 backdrop-blur-sm p-4 text-slate-900" onClick={onClose}>
+    <div className="themed fixed inset-0 z-50 grid place-items-center bg-slate-900/60 backdrop-blur-sm p-4 text-slate-900" onClick={onClose}>
       <div className="w-full max-w-lg rounded-2xl bg-white shadow-2xl animate-fadeup" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
           <div>
@@ -34,9 +34,9 @@ export default function SettingsModal({ onClose }) {
         <div className="p-5 space-y-4">
           <div className="grid gap-2">
             {PROVIDERS.map((p) => (
-              <label key={p.key} className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 transition ${form.provider === p.key ? 'border-indigo-500 bg-indigo-50/60 ring-1 ring-indigo-500' : 'border-slate-200 hover:border-slate-300'}`}>
-                <input type="radio" className="mt-1 accent-indigo-600" checked={form.provider === p.key} onChange={() => setForm({ ...form, provider: p.key, model: '' })} />
-                <p.icon className="h-5 w-5 mt-0.5 text-indigo-600" />
+              <label key={p.key} className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 transition ${form.provider === p.key ? 'border-blue-500 bg-blue-50/60 ring-1 ring-blue-500' : 'border-slate-200 hover:border-slate-300'}`}>
+                <input type="radio" className="mt-1 accent-blue-600" checked={form.provider === p.key} onChange={() => setForm({ ...form, provider: p.key, model: '' })} />
+                <p.icon className="h-5 w-5 mt-0.5 text-blue-600" />
                 <span>
                   <span className="block font-semibold text-sm">{p.label}</span>
                   <span className="block text-xs text-slate-500">{p.desc}</span>
@@ -50,13 +50,13 @@ export default function SettingsModal({ onClose }) {
                 <span className="text-xs font-semibold text-slate-600 flex items-center gap-1"><KeyRound className="h-3.5 w-3.5" /> API key</span>
                 <input type="password" autoComplete="off" value={form.apiKey} onChange={(e) => setForm({ ...form, apiKey: e.target.value })}
                   placeholder={form.provider === 'gemini' ? 'AIza…' : 'sk-…'}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-500" />
               </label>
               <label className="block">
                 <span className="text-xs font-semibold text-slate-600">Model</span>
                 <input value={form.model} onChange={(e) => setForm({ ...form, model: e.target.value })}
                   placeholder={DEFAULT_MODELS[form.provider]}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-500" />
               </label>
               <div className="flex gap-2 rounded-lg bg-amber-50 p-3 text-xs text-amber-900 ring-1 ring-amber-200">
                 <ShieldAlert className="h-4 w-4 shrink-0" />
